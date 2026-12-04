@@ -1,7 +1,6 @@
 import { isValidIPv4 } from "./utils/ipv4";
 import {
   simulateConnection,
-  SIMULATED_PLC_IP,
   CONNECT_DELAY_MS,
   TELEMETRY_INTERVAL_MS,
   createInitialTelemetry,
@@ -114,7 +113,6 @@ function App() {
                 className="ip-input"
                 id="ipAddress"
                 type="text"
-                placeholder={SIMULATED_PLC_IP}
                 value={ipAddress}
                 readOnly={status === "connecting" || status === "online"}
                 onChange={(event) => setIpAddress(event.target.value)}
@@ -139,10 +137,6 @@ function App() {
                     : "Connect"}
               </button>
             </div>
-
-            <p className="field-hint">
-              Simulated device: <span className="mono">{SIMULATED_PLC_IP}</span>
-            </p>
           </div>
 
           <div className={`status status--${status}`} role="status">
